@@ -1,0 +1,83 @@
+<view class="page-shell">
+  <view class="form-card create-card">
+    <view class="create-title">发起一顿饭</view>
+    <view class="create-note">先做一个轻量版本，适合临时约饭。</view>
+
+    <view class="field">
+      <view class="field-label">你的名字</view>
+      <input class="field-input" placeholder="比如 Mina" data-field="host" value="{{form.host}}" bindinput="handleInput" />
+    </view>
+
+    <view class="field-grid">
+      <view class="field">
+        <view class="field-label">餐别</view>
+        <picker mode="selector" range="{{mealTypes}}" range-key="label" value="{{form.mealTypeIndex}}" data-field="mealTypeIndex" bindchange="handlePickerChange">
+          <view class="picker-field">{{mealTypes[form.mealTypeIndex].label}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <view class="field-label">时间</view>
+        <picker mode="time" value="{{form.time}}" data-field="time" bindchange="handleInput">
+          <view class="picker-field">{{form.time}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">区域</view>
+      <picker mode="selector" range="{{neighborhoods}}" range-key="label" value="{{form.neighborhoodIndex}}" data-field="neighborhoodIndex" bindchange="handlePickerChange">
+        <view class="picker-field">{{neighborhoods[form.neighborhoodIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field-grid">
+      <view class="field">
+        <view class="field-label">氛围</view>
+        <picker mode="selector" range="{{paces}}" range-key="label" value="{{form.paceIndex}}" data-field="paceIndex" bindchange="handlePickerChange">
+          <view class="picker-field">{{paces[form.paceIndex].label}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <view class="field-label">形式</view>
+        <picker mode="selector" range="{{formats}}" range-key="label" value="{{form.formatIndex}}" data-field="formatIndex" bindchange="handlePickerChange">
+          <view class="picker-field">{{formats[form.formatIndex].label}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field-grid">
+      <view class="field">
+        <view class="field-label">可加入人数</view>
+        <input class="field-input" type="number" data-field="spots" value="{{form.spots}}" bindinput="handleInput" />
+      </view>
+
+      <view class="field">
+        <view class="field-label">谁可以加入</view>
+        <picker mode="selector" range="{{genders}}" range-key="label" value="{{form.genderIndex}}" data-field="genderIndex" bindchange="handlePickerChange">
+          <view class="picker-field">{{genders[form.genderIndex].label}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">语言</view>
+      <picker mode="selector" range="{{languages}}" range-key="label" value="{{form.languageIndex}}" data-field="languageIndex" bindchange="handlePickerChange">
+        <view class="picker-field">{{languages[form.languageIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">地点</view>
+      <input class="field-input" placeholder="比如 Bellevue Square 附近" data-field="venue" value="{{form.venue}}" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">备注</view>
+      <textarea class="field-textarea" placeholder="20 分钟后吃个安静午饭？" data-field="note" value="{{form.note}}" bindinput="handleInput"></textarea>
+    </view>
+
+    <button class="primary-button submit-button" bindtap="submitCreate">发起</button>
+  </view>
+</view>

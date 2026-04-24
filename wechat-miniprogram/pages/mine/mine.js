@@ -1,0 +1,97 @@
+const plansApi = require("../../utils/plans");
+const profileApi = require("../../utils/profile");
+
+Page({
+  data: {
+    neighborhoods: plansApi.FORM_OPTIONS.neighborhoods,
+    languages: plansApi.FORM_OPTIONS.languages,
+    form: {
+      displayName: "",
+      homeNeighborhoodIndex: 0,
+      languageIndex: 0
+    },
+    myPlans: [],
+    requestedPlans: []
+  },
+
+  onLoad() {
+    this.refreshPage();
+  },
+
+  onShow() {
+    this.refreshPage();
+  },
+
+  refreshPage() {
+    const profile = profileApi.loadProfile();
+    const plans = plansApi.loadPlans();
+    const summary = plansApi.getMineSummary(plans, profile.displayName);
+
+    this.setData({
+      form: {
+        displayName: profile.displayName,
+        homeNeighborhoodIndex: this.findOptionIndex(this.data.neighborhoods, profile.homeNeighborhood),
+        languageIndex: this.findOptionIndex(this.data.languages, profile.languagePreference)
+      },
+      myPlans: summary.myPlans,
+      requestedPlans: summary.requestedPlans
+    });
+  },
+
+  handleInput(event) {
+    const { field } = event.currentTarget.dataset;
+    this.setData({
+      form: {
+        ...this.data.form,
+        [field]: event.detail.value
+      }
+    });
+  },
+
+  handlePickerChange(event) {
+    const { field } = event.currentTarget.dataset;
+    this.setData({
+      form: {
+        ...this.data.form,
+        [field]: Number(event.detail.value)
+      }
+    });
+  },
+
+  saveProfile() {
+    const { form, neighborhoods, languages } = this.data;
+    const displayName = String(form.displayName || "").trim();
+
+    if (!displayName) {
+      wx.showToast({
+        title: "请先填昵称",
+        icon: "none"
+      });
+      return;
+    }
+
+    profileApi.saveProfile({
+      displayName,
+      homeNeighborhood: neighborhoods[form.homeNeighborhoodIndex].value,
+      languagePreference: languages[form.languageIndex].value
+    });
+
+    wx.showToast({
+      title: "已保存",
+      icon: "success"
+    });
+
+    this.refreshPage();
+  },
+
+  goCreate() {
+    wx.switchTab({
+      url: "/pages/create/create"
+    });
+  },
+
+  findOptionIndex(list, value) {
+    const index = list.findIndex((item) => item.value === value);
+    return index === -1 ? 0 : index;
+  }
+});

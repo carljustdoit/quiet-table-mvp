@@ -1,0 +1,9 @@
+{
+  "desc": "Quiet Table 微信小程序原型 sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

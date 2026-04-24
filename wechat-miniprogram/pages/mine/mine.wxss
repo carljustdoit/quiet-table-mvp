@@ -1,0 +1,105 @@
+.profile-card,
+.summary-card {
+  padding: 32rpx;
+}
+
+.summary-card {
+  margin-top: 22rpx;
+}
+
+.summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.section-title {
+  font-size: 46rpx;
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.section-note {
+  margin-top: 10rpx;
+  color: #677574;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.field {
+  margin-top: 22rpx;
+}
+
+.field-label {
+  margin-bottom: 10rpx;
+  font-size: 28rpx;
+  color: #677574;
+}
+
+.field-input,
+.picker-field {
+  width: 100%;
+  min-height: 92rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1rpx solid rgba(29, 38, 40, 0.08);
+  font-size: 30rpx;
+  color: #1d2628;
+}
+
+.picker-field {
+  display: flex;
+  align-items: center;
+}
+
+.save-button {
+  width: 100%;
+  margin-top: 28rpx;
+  padding: 22rpx 24rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.mini-link {
+  padding: 14rpx 22rpx;
+  font-size: 28rpx;
+}
+
+.empty-copy {
+  margin-top: 20rpx;
+  color: #677574;
+  font-size: 30rpx;
+}
+
+.summary-list {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.summary-item {
+  padding: 20rpx 22rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.summary-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.summary-meta {
+  margin-top: 8rpx;
+  color: #677574;
+  font-size: 28rpx;
+}
+
+.summary-status {
+  margin-top: 10rpx;
+  color: #1e6a62;
+  font-size: 28rpx;
+  font-weight: 700;
+}

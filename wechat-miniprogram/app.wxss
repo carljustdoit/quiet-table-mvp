@@ -1,0 +1,58 @@
+page {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(240, 184, 136, 0.18), transparent 28%),
+    radial-gradient(circle at right top, rgba(30, 106, 98, 0.1), transparent 24%),
+    linear-gradient(180deg, #fbf7f1 0%, #f0e5d6 100%);
+  color: #1d2628;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+picker {
+  box-sizing: border-box;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 28rpx;
+}
+
+.screen-card,
+.sheet-card,
+.meal-card,
+.form-card {
+  background: rgba(255, 250, 244, 0.92);
+  border: 1rpx solid rgba(255, 255, 255, 0.84);
+  border-radius: 32rpx;
+  box-shadow: 0 18rpx 40rpx rgba(72, 54, 30, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button,
+.mini-button {
+  border-radius: 999rpx;
+  border: none;
+}
+
+.primary-button {
+  background: #1d2628;
+  color: #fffaf3;
+}
+
+.secondary-button {
+  background: rgba(223, 243, 238, 0.95);
+  color: #1e6a62;
+}
+
+.ghost-button {
+  background: transparent;
+  color: #1d2628;
+  border: 1rpx solid rgba(29, 38, 40, 0.08);
+}

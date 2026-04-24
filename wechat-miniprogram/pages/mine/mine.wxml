@@ -1,0 +1,60 @@
+<view class="page-shell">
+  <view class="form-card profile-card">
+    <view class="section-title">我的资料</view>
+    <view class="section-note">先用本地昵称和默认偏好，后面可以换成微信登录资料。</view>
+
+    <view class="field">
+      <view class="field-label">昵称</view>
+      <input class="field-input" data-field="displayName" value="{{form.displayName}}" bindinput="handleInput" placeholder="比如 小林" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">默认区域</view>
+      <picker mode="selector" range="{{neighborhoods}}" range-key="label" value="{{form.homeNeighborhoodIndex}}" data-field="homeNeighborhoodIndex" bindchange="handlePickerChange">
+        <view class="picker-field">{{neighborhoods[form.homeNeighborhoodIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">默认语言</view>
+      <picker mode="selector" range="{{languages}}" range-key="label" value="{{form.languageIndex}}" data-field="languageIndex" bindchange="handlePickerChange">
+        <view class="picker-field">{{languages[form.languageIndex].label}}</view>
+      </picker>
+    </view>
+
+    <button class="primary-button save-button" bindtap="saveProfile">保存资料</button>
+  </view>
+
+  <view class="form-card summary-card">
+    <view class="summary-head">
+      <view>
+        <view class="section-title">我发起的饭局</view>
+        <view class="section-note">你发起的饭局会出现在这里。</view>
+      </view>
+      <button class="ghost-button mini-link" bindtap="goCreate">去发起</button>
+    </view>
+
+    <view class="empty-copy" wx:if="{{!myPlans.length}}">还没有，先发起一个吧。</view>
+    <view class="summary-list" wx:if="{{myPlans.length}}">
+      <view class="summary-item" wx:for="{{myPlans}}" wx:key="id">
+        <view class="summary-title">{{item.title}}</view>
+        <view class="summary-meta">{{item.meta}}</view>
+        <view class="summary-status">{{item.status}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-card summary-card">
+    <view class="section-title">我申请的饭局</view>
+    <view class="section-note">你申请加入或已经加入的饭局。</view>
+
+    <view class="empty-copy" wx:if="{{!requestedPlans.length}}">还没有申请记录。</view>
+    <view class="summary-list" wx:if="{{requestedPlans.length}}">
+      <view class="summary-item" wx:for="{{requestedPlans}}" wx:key="id">
+        <view class="summary-title">{{item.title}}</view>
+        <view class="summary-meta">{{item.meta}}</view>
+        <view class="summary-status">{{item.status}}</view>
+      </view>
+    </view>
+  </view>
+</view>

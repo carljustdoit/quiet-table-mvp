@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>饭搭子 · 西雅图和东区</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="mobile-app">
+      <section class="screen" id="intro-screen">
+        <header class="topbar">
+          <div>
+            <p class="brand-name">饭搭子</p>
+            <p class="brand-sub">西雅图 + 东区</p>
+          </div>
+          <button class="ghost-button small-button" id="open-create-top">发起</button>
+        </header>
+
+        <div class="hero-block">
+          <p class="hero-kicker">早餐 · 午餐 · 晚餐</p>
+          <h1>帮我找个一起吃饭的人</h1>
+          <p class="hero-note">低压力，安静陪吃就好。</p>
+        </div>
+
+        <button class="primary-button big-button" id="start-flow">去找人</button>
+
+        <div class="open-strip">
+          <strong id="open-count">0</strong>
+          <span>现在或马上开吃</span>
+        </div>
+
+        <p class="preview-label">现在有人</p>
+        <div class="preview-list" id="preview-list"></div>
+      </section>
+
+      <section class="screen hidden" id="results-screen">
+        <header class="results-topbar">
+          <button class="back-button" id="restart-flow" type="button">返回</button>
+          <button class="ghost-button small-button" id="open-create-inline">发起</button>
+        </header>
+
+        <div class="results-head">
+          <p class="results-kicker" id="results-kicker"></p>
+          <h2 id="results-title">附近可以一起吃的人</h2>
+        </div>
+
+        <section class="results-block" id="exact-block">
+          <p class="section-label">匹配到的</p>
+          <div class="cards-list" id="exact-list"></div>
+        </section>
+
+        <section class="results-block hidden" id="fallback-block">
+          <p class="section-label">差不多也行</p>
+          <p class="fallback-copy">没有完全匹配，这些也还不错。</p>
+          <div class="cards-list" id="fallback-list"></div>
+        </section>
+
+        <button class="secondary-button full-width-button" id="create-from-empty" type="button">
+          发起你自己的饭局
+        </button>
+      </section>
+    </div>
+
+    <div class="question-sheet hidden" id="question-sheet">
+      <div class="sheet-backdrop" id="close-flow"></div>
+      <div class="sheet-card">
+        <div class="sheet-top">
+          <div>
+            <p class="sheet-step" id="sheet-step">1 / 4</p>
+            <p class="sheet-label" id="sheet-label">时间</p>
+          </div>
+          <button class="icon-button" id="close-flow-top" type="button" aria-label="关闭">
+            ×
+          </button>
+        </div>
+
+        <div class="progress-bar">
+          <span id="progress-bar-fill"></span>
+        </div>
+
+        <div class="sheet-body">
+          <p class="sheet-question" id="sheet-question">什么时候？</p>
+          <div class="option-grid" id="option-grid"></div>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="ghost-button" id="back-step" type="button">上一步</button>
+          <button class="primary-button" id="next-step" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="create-dialog" class="create-dialog">
+      <form method="dialog" class="dialog-shell" id="create-form">
+        <div class="dialog-header">
+          <div>
+            <p class="sheet-step">发起一顿饭</p>
+            <h3>尽量简单一点</h3>
+          </div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="关闭">
+            ×
+          </button>
+        </div>
+
+        <div class="dialog-grid">
+          <label>
+            你的名字
+            <input type="text" name="host" maxlength="24" required />
+          </label>
+          <label>
+            餐别
+            <select name="mealType">
+              <option value="breakfast">早餐</option>
+              <option value="lunch">午餐</option>
+              <option value="dinner">晚餐</option>
+            </select>
+          </label>
+          <label>
+            时间
+            <input type="time" name="time" required />
+          </label>
+          <label>
+            区域
+            <select name="neighborhood" required>
+              <option value="Bellevue">Bellevue</option>
+              <option value="Kirkland">Kirkland</option>
+              <option value="Redmond">Redmond</option>
+              <option value="Capitol Hill">Capitol Hill</option>
+              <option value="Ballard">Ballard</option>
+              <option value="Fremont">Fremont</option>
+              <option value="University District">University District</option>
+              <option value="Downtown">Downtown</option>
+              <option value="Green Lake">Green Lake</option>
+              <option value="Beacon Hill">Beacon Hill</option>
+              <option value="West Seattle">West Seattle</option>
+            </select>
+          </label>
+          <label>
+            氛围
+            <select name="pace">
+              <option value="quiet">安静陪吃</option>
+              <option value="easy">轻松陪伴</option>
+              <option value="talkative">可以聊天</option>
+            </select>
+          </label>
+          <label>
+            形式
+            <select name="format">
+              <option value="one_to_one">一对一</option>
+              <option value="small_group">小群吃饭</option>
+            </select>
+          </label>
+          <label>
+            可加入人数
+            <input type="number" name="spots" min="1" max="3" value="1" required />
+          </label>
+          <label>
+            谁可以加入
+            <select name="genderPreference">
+              <option value="any">都可以</option>
+              <option value="women_only">仅限女生</option>
+              <option value="men_only">仅限男生</option>
+              <option value="same_gender">同性优先</option>
+              <option value="ask_first">先问我</option>
+            </select>
+          </label>
+          <label>
+            语言
+            <select name="languagePreference">
+              <option value="any">不限</option>
+              <option value="mandarin">普通话优先</option>
+              <option value="english">英语优先</option>
+              <option value="mandarin_english">普通话或英语</option>
+            </select>
+          </label>
+          <label class="full-width">
+            地点
+            <input
+              type="text"
+              name="venue"
+              maxlength="60"
+              placeholder="比如 Bellevue Square 附近，或者还没定"
+            />
+          </label>
+          <label class="full-width">
+            备注
+            <textarea
+              name="note"
+              rows="3"
+              maxlength="180"
+              placeholder="20 分钟后吃个安静午饭？"
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="ghost-button" type="button" id="cancel-create">取消</button>
+          <button class="primary-button" type="submit">发起</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="plan-card-template">
+      <article class="person-card">
+        <div class="card-top">
+          <div class="person-meta">
+            <div class="avatar host-avatar"></div>
+            <div>
+              <p class="host-name"></p>
+              <p class="host-line"></p>
+            </div>
+          </div>
+          <div class="time-chip"></div>
+        </div>
+
+        <h3 class="card-title"></h3>
+        <p class="card-note"></p>
+
+        <div class="tag-row card-tags"></div>
+
+        <div class="pref-row hidden">
+          <p class="tiny-label">更适合</p>
+          <div class="pref-chips"></div>
+        </div>
+
+        <div class="request-row hidden">
+          <p class="tiny-label">等你确认</p>
+          <div class="request-list"></div>
+        </div>
+
+        <div class="card-bottom">
+          <div class="bottom-copy">
+            <p class="people-copy"></p>
+            <p class="spot-copy"></p>
+          </div>
+          <button class="primary-button join-button" type="button">申请加入</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<view class="page-shell">
+  <view class="screen-card page-card" wx:if="{{view === 'intro'}}">
+    <view class="topbar">
+      <view>
+        <view class="brand-name">饭搭子</view>
+        <view class="brand-sub">西雅图 + 东区</view>
+      </view>
+      <button class="ghost-button top-button" bindtap="openCreatePage">发起</button>
+    </view>
+
+    <view class="hero-block">
+      <view class="hero-kicker">早餐 · 午餐 · 晚餐</view>
+      <view class="hero-title">帮我找个一起吃饭的人</view>
+      <view class="hero-note">低压力，安静陪吃就好。</view>
+    </view>
+
+    <button class="primary-button main-button" bindtap="openQuestionFlow">去找人</button>
+
+    <view class="open-strip">
+      <text class="open-count">{{openCount}}</text>
+      <text class="open-copy">现在或马上开吃</text>
+    </view>
+
+    <view class="preview-label">现在有人</view>
+    <view class="preview-list">
+      <view class="preview-card" wx:for="{{previewPlans}}" wx:key="id">
+        <view class="preview-meta">
+          <view class="preview-host">{{item.host}}</view>
+          <view class="preview-sub">{{item.meta}}</view>
+        </view>
+        <view class="preview-time">{{item.timeText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="screen-card page-card" wx:if="{{view === 'results'}}">
+    <view class="topbar results-topbar">
+      <button class="back-link" bindtap="showIntro">返回</button>
+      <button class="ghost-button top-button" bindtap="openCreatePage">发起</button>
+    </view>
+
+    <view class="results-head">
+      <view class="results-kicker">{{resultsKicker}}</view>
+      <view class="results-title">{{resultsTitle}}</view>
+    </view>
+
+    <view wx:if="{{hasExact}}">
+      <view class="section-label">匹配到的</view>
+      <block wx:for="{{exactMatches}}" wx:for-item="plan" wx:key="id">
+        <view class="meal-card">
+          <view class="meal-top">
+            <view class="person-meta">
+              <view class="avatar">{{plan.avatarText}}</view>
+              <view>
+                <view class="host-name">{{plan.host}}</view>
+                <view class="host-line">{{plan.hostLine}}</view>
+              </view>
+            </view>
+            <view class="time-chip">{{plan.timeChip}}</view>
+          </view>
+
+          <view class="card-title">{{plan.title}}</view>
+          <view class="card-note">{{plan.noteText}}</view>
+
+          <view class="tag-row">
+            <view class="tag" wx:for="{{plan.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+          </view>
+
+          <view class="pref-row" wx:if="{{plan.showPreferences}}">
+            <view class="tiny-label">更适合</view>
+            <view class="pref-chips">
+              <view class="pref-chip" wx:for="{{plan.preferences}}" wx:for-item="pref" wx:key="*this">{{pref}}</view>
+            </view>
+          </view>
+
+          <view class="request-row" wx:if="{{plan.showRequests}}">
+            <view class="tiny-label">等你确认</view>
+            <view class="request-list">
+              <view class="request-item" wx:for="{{plan.requestRows}}" wx:for-item="request" wx:key="name">
+                <view class="request-name">{{request.name}}</view>
+                <view class="request-actions">
+                  <button class="mini-button mini-approve" data-id="{{plan.id}}" data-requester="{{request.name}}" bindtap="approveRequest">同意</button>
+                  <button class="mini-button mini-decline" data-id="{{plan.id}}" data-requester="{{request.name}}" bindtap="declineRequest">先不了</button>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="card-bottom">
+            <view class="bottom-copy">
+              <view>{{plan.peopleText}}</view>
+              <view>{{plan.spotText}}</view>
+            </view>
+            <button class="primary-button join-button" disabled="{{plan.joinDisabled}}" data-id="{{plan.id}}" bindtap="requestJoin">{{plan.joinLabel}}</button>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{hasFallback}}">
+      <view class="section-label">差不多也行</view>
+      <view class="fallback-copy">没有完全匹配，这些也还不错。</view>
+      <block wx:for="{{fallbackMatches}}" wx:for-item="plan" wx:key="id">
+        <view class="meal-card">
+          <view class="meal-top">
+            <view class="person-meta">
+              <view class="avatar">{{plan.avatarText}}</view>
+              <view>
+                <view class="host-name">{{plan.host}}</view>
+                <view class="host-line">{{plan.hostLine}}</view>
+              </view>
+            </view>
+            <view class="time-chip">{{plan.timeChip}}</view>
+          </view>
+
+          <view class="card-title">{{plan.title}}</view>
+          <view class="card-note">{{plan.noteText}}</view>
+
+          <view class="tag-row">
+            <view class="tag" wx:for="{{plan.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+          </view>
+
+          <view class="pref-row" wx:if="{{plan.showPreferences}}">
+            <view class="tiny-label">更适合</view>
+            <view class="pref-chips">
+              <view class="pref-chip" wx:for="{{plan.preferences}}" wx:for-item="pref" wx:key="*this">{{pref}}</view>
+            </view>
+          </view>
+
+          <view class="request-row" wx:if="{{plan.showRequests}}">
+            <view class="tiny-label">等你确认</view>
+            <view class="request-list">
+              <view class="request-item" wx:for="{{plan.requestRows}}" wx:for-item="request" wx:key="name">
+                <view class="request-name">{{request.name}}</view>
+                <view class="request-actions">
+                  <button class="mini-button mini-approve" data-id="{{plan.id}}" data-requester="{{request.name}}" bindtap="approveRequest">同意</button>
+                  <button class="mini-button mini-decline" data-id="{{plan.id}}" data-requester="{{request.name}}" bindtap="declineRequest">先不了</button>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="card-bottom">
+            <view class="bottom-copy">
+              <view>{{plan.peopleText}}</view>
+              <view>{{plan.spotText}}</view>
+            </view>
+            <button class="primary-button join-button" disabled="{{plan.joinDisabled}}" data-id="{{plan.id}}" bindtap="requestJoin">{{plan.joinLabel}}</button>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <button class="secondary-button footer-button" bindtap="openCreatePage">发起你自己的饭局</button>
+  </view>
+
+  <view class="sheet-shell" wx:if="{{showQuestionSheet}}">
+    <view class="sheet-mask" bindtap="closeQuestionFlow"></view>
+    <view class="sheet-card">
+      <view class="sheet-top">
+        <view>
+          <view class="sheet-step">{{stepIndex + 1}} / {{questionsLength}}</view>
+          <view class="sheet-label">{{currentQuestion.label}}</view>
+        </view>
+        <button class="close-button" bindtap="closeQuestionFlow">×</button>
+      </view>
+
+      <view class="progress-track">
+        <view class="progress-bar" style="width: {{((stepIndex + 1) / 4) * 100}}%;"></view>
+      </view>
+
+      <view class="sheet-question">{{currentQuestion.question}}</view>
+
+      <view class="option-grid">
+        <view
+          wx:for="{{currentQuestion.options}}"
+          wx:key="value"
+          class="option-card {{currentAnswer === item.value ? 'option-card-active' : ''}}"
+          data-key="{{currentQuestion.key}}"
+          data-value="{{item.value}}"
+          bindtap="selectOption"
+        >
+          <view class="option-title">{{item.title}}</view>
+          <view class="option-note" wx:if="{{item.note}}">{{item.note}}</view>
+        </view>
+      </view>
+
+      <view class="sheet-actions">
+        <button class="ghost-button action-button" disabled="{{isFirstStep}}" bindtap="goPrevStep">上一步</button>
+        <button class="primary-button action-button" disabled="{{!canAdvance}}" bindtap="goNextStep">{{isLastStep ? '看看有哪些人' : '下一步'}}</button>
+      </view>
+    </view>
+  </view>
+</view>
