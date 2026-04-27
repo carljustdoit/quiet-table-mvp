@@ -4,7 +4,9 @@ const plansApi = require("./plans");
 const DEFAULT_PROFILE = {
   displayName: "小林",
   homeNeighborhood: "Bellevue",
-  languagePreference: "mandarin_english"
+  languagePreference: "mandarin_english",
+  avatarUrl: "",
+  wechatNicknameReady: false
 };
 
 function loadProfile() {
@@ -30,7 +32,9 @@ function normalizeProfile(profile) {
   return {
     displayName: String(safe.displayName || DEFAULT_PROFILE.displayName).trim() || DEFAULT_PROFILE.displayName,
     homeNeighborhood: neighborhoodValues.includes(safe.homeNeighborhood) ? safe.homeNeighborhood : DEFAULT_PROFILE.homeNeighborhood,
-    languagePreference: languageValues.includes(safe.languagePreference) ? safe.languagePreference : DEFAULT_PROFILE.languagePreference
+    languagePreference: languageValues.includes(safe.languagePreference) ? safe.languagePreference : DEFAULT_PROFILE.languagePreference,
+    avatarUrl: String(safe.avatarUrl || DEFAULT_PROFILE.avatarUrl),
+    wechatNicknameReady: Boolean(safe.wechatNicknameReady)
   };
 }
 

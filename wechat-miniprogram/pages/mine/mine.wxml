@@ -1,7 +1,19 @@
 <view class="page-shell">
   <view class="form-card profile-card">
     <view class="section-title">我的资料</view>
-    <view class="section-note">先用本地昵称和默认偏好，后面可以换成微信登录资料。</view>
+    <view class="section-note">先把常用资料放这里，后面接微信登录和云开发会更顺。</view>
+
+    <view class="avatar-row">
+      <view class="avatar-shell">
+        <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-placeholder">头像</view>
+      </view>
+      <view class="avatar-copy">
+        <view class="avatar-title">微信头像</view>
+        <view class="avatar-note">{{wechatNicknameReady ? "已选好，可以直接用" : "先选一个头像，后面接真实资料更自然"}}</view>
+      </view>
+      <button class="ghost-button avatar-button" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">选头像</button>
+    </view>
 
     <view class="field">
       <view class="field-label">昵称</view>
@@ -23,6 +35,36 @@
     </view>
 
     <button class="primary-button save-button" bindtap="saveProfile">保存资料</button>
+  </view>
+
+  <view class="form-card status-card">
+    <view class="section-title">微信状态</view>
+    <view class="section-note">先用 `wx.login` 拿临时登录态，后面就能接你自己的后端或云函数。</view>
+
+    <view class="status-list">
+      <view class="status-item">
+        <view class="status-label">登录 code</view>
+        <view class="status-value">{{authState.hasCode ? authState.loginCodePreview : "还没拿到"}}</view>
+      </view>
+      <view class="status-item">
+        <view class="status-label">上次刷新</view>
+        <view class="status-value">{{authState.lastLoginText}}</view>
+      </view>
+      <view class="status-item">
+        <view class="status-label">登录结果</view>
+        <view class="status-value {{authState.loginError ? 'status-error' : 'status-ok'}}">{{authState.loginError || "正常"}}</view>
+      </view>
+      <view class="status-item">
+        <view class="status-label">云开发</view>
+        <view class="status-value">{{cloudEnabled ? "已开启" : "还没开启"}}</view>
+      </view>
+      <view class="status-item">
+        <view class="status-label">环境 ID</view>
+        <view class="status-value">{{cloudEnvId}}</view>
+      </view>
+    </view>
+
+    <button class="secondary-button save-button" bindtap="refreshWechatLogin">刷新微信登录</button>
   </view>
 
   <view class="form-card summary-card">

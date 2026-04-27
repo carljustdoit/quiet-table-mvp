@@ -56,8 +56,10 @@ Main files:
 - [wechat-miniprogram/pages/index/index.js](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/pages/index/index.js)
 - [wechat-miniprogram/pages/create/create.wxml](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/pages/create/create.wxml)
 - [wechat-miniprogram/pages/mine/mine.wxml](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/pages/mine/mine.wxml)
+- [wechat-miniprogram/utils/auth.js](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/utils/auth.js)
 - [wechat-miniprogram/utils/plans.js](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/utils/plans.js)
 - [wechat-miniprogram/utils/profile.js](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/utils/profile.js)
+- [wechat-miniprogram/utils/runtime.js](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/utils/runtime.js)
 
 To open it in WeChat DevTools:
 
@@ -73,5 +75,38 @@ What this Mini Program prototype includes:
 - Match and fallback result states
 - Request-to-join and host approval demo logic
 - Separate create-plan page
-- Local profile page for nickname and default preferences
+- Local profile page for nickname, avatar, and default preferences
+- `wx.login` scaffolding with local auth state storage
+- Runtime config for toggling cloud development and env ID
 - Local storage persistence inside the Mini Program runtime
+
+To wire it to a real Mini Program backend next:
+
+1. Replace `touristappid` in [wechat-miniprogram/project.config.json](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/project.config.json).
+2. Set your cloud env in [wechat-miniprogram/utils/runtime.js](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/utils/runtime.js).
+3. Exchange the `wx.login` code from [wechat-miniprogram/utils/auth.js](/Users/carl.liu/Documents/Playground/quiet-table-mvp/wechat-miniprogram/utils/auth.js) in your backend or cloud function.
+4. Move plans, requests, and profile data from local storage to cloud database collections.
+
+## iOS Prototype
+
+A native SwiftUI prototype now lives in:
+
+- [ios/QuietTable/QuietTable.xcodeproj](/Users/carl.liu/Documents/Playground/quiet-table-mvp/ios/QuietTable/QuietTable.xcodeproj)
+
+Open it with Xcode:
+
+```bash
+open /Users/carl.liu/Documents/Playground/quiet-table-mvp/ios/QuietTable/QuietTable.xcodeproj
+```
+
+What this iOS prototype includes:
+
+- `找人 / 发起 / 我的` tab structure
+- First screen focused on finding someone to eat with
+- Four-question matching flow for meal, location, group size, and vibe
+- Exact matches and fallback meals outside the filter
+- Request-to-join state
+- Host approval and decline controls
+- Create-meal flow
+- Local profile defaults
+- Local `UserDefaults` persistence
